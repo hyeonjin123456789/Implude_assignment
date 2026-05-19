@@ -1,0 +1,140 @@
+typedef WordChecker = bool Function(String current, String next);
+
+enum GameState {
+  playing,
+  success,
+  fail,
+}
+
+abstract class GameStart {
+  void start();
+}
+
+class Word {
+  String text;
+
+  Word(this.text);
+
+  @override
+  String toString() => text;
+}
+
+class Background extends GameStart {
+  List<Word> words;
+  Set<String> usedWords = {};
+
+  String? currentWord;
+  int successCount = 0;
+
+  Background(this.words, [this.currentWord]);
+
+  // AI 사용
+  String get current => currentWord ?? "없음";
+
+  WordChecker checker = (String current, String next) {
+    return current[current.length - 1] == next[0];
+  };
+
+  // AI 사용
+  List<String> findNextWords() {
+    return [
+      for (var word in words)
+        if (!usedWords.contains(word.text) &&
+            checker(currentWord!, word.text))
+          word.text
+    ];
+  }
+
+  GameState nextTurn() {
+    List<String> nextWords = findNextWords();
+
+    if (nextWords.isEmpty) {
+      return GameState.fail;
+    }
+
+    String next = nextWords.first;
+
+    usedWords.add(next);
+    currentWord = next;
+    successCount++;
+
+    print("현재 단어 : $next");
+    print("성공 횟수 : $successCount");
+    print("-------------------");
+
+    if (usedWords.length == words.length) {
+      return GameState.success;
+    }
+
+    return GameState.playing;
+  }
+
+  @override
+  void start() {
+    currentWord ??= words.first.text;
+    usedWords.add(currentWord!);
+
+    print("시작 단어 : $currentWord");
+    print("-------------------");
+
+    while (true) {
+      GameState state = nextTurn();
+
+      if (state == GameState.success) {
+        print("모든 단어를 사용했습니다!");
+        print("게임 성공!");
+        break;
+      }
+
+      if (state == GameState.fail) {
+        print("더 이상 이어갈 단어가 없습니다.");
+        print("총 성공 횟수 : $successCount");
+        break;
+      }
+    }
+  }
+}
+
+void main() {
+  List<Word> wordList = [
+    Word("사과"),
+    Word("과자"),
+    Word("자동차"),
+    Word("차표"),
+    Word("표범"),
+    Word("범죄"),
+    Word("죄수"),
+    Word("임플루드"),
+    Word("노트북"),
+    Word("디미고"),
+    Word("동카쌤"),
+    Word("쌤스미스"),
+    Word("마우스"),
+    Word("필통"),
+    Word("이어폰"),
+    Word("하이닉스"),
+    Word("주승민"),
+    Word("김강민"),
+    Word("민주주의"),
+    Word("민사"),
+    Word("사주"),
+    Word("수술"),
+    Word("술병"),
+    Word("시민"),
+    Word("카라멜"),
+    Word("멜로망스"),
+    Word("스리랑카"),
+    Word("의사"),
+    Word("병동"),
+    Word("스시"),
+  ];
+
+  print("😁EndHorseLinking 시작!😁");
+  print("단어 개수 : ${wordList.length}");
+  print("===================");
+
+  Background game = Background(wordList);
+  print("게임 준비 완료!");
+
+  game.start();
+}
