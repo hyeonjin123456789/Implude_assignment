@@ -37,7 +37,7 @@
 > **class Background ***extends*** GameStart**
 >> Background에 GameStart에 들어있는 start()함수를 포함
 ---
-#코드 흐름 정리
+## **코드 흐름 정리**
 ---
 > game.start(); 시작 함수 실행
 >> void start() {
@@ -68,3 +68,6 @@
     return current[current.length - 1] == next[0];
   }; **current** 의 마지막 인덱스와 **next** 의 마지막 인덱스를 비교
 ---
+## **❌주의사항❌**
+이 프로그램은 **dartpad** 에 맞춰진 프로그램이므로 외부에서 입력을 받는것이 불가능하다.
+즉, 리스트에 단어를 이미 입력해서 끝말잇기를 하는것이 아니라 **외부에서 입력을 받아 실제 게임하는 형식**은 만드는 것이 불가능하다.
